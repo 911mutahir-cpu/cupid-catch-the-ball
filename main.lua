@@ -32,6 +32,7 @@ function love.load()
 end
 
 function love.update(dt)
+
   sprite.time = sprite.time + dt
   sped= sped+10*dt;
   if sped > 600 then
@@ -119,6 +120,13 @@ function love.mousepressed(x, y, button, istouch, presses)
 
   if button == 1 and dist < ball.rad + cursor.rad and thr == 0 then
     points = points +1;
+    if math.fmod(points, 25) == 0 and points > 1 then
+      if life < 3 then
+        life = life +1
+      end
+      -- used = 1
+
+    end
     thr = 1
     ball.x = 800;
     ball.y = 300;
