@@ -34,9 +34,9 @@ end
 function love.update(dt)
 
   sprite.time = sprite.time + dt
-  sped= sped+10*dt;
-  if sped > 600 then
-    sped = 600
+  sped= sped + (5000/sped) *dt;
+  if sped > 1000 then
+    sped = 1000
   end
   cursor.x,cursor.y = love.mouse.getPosition()
   -- ball.x = cursor.x
